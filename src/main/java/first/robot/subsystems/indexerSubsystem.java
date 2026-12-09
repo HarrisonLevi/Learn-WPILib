@@ -1,4 +1,5 @@
-package first.robot;
+package first.robot.subsystems;
+import first.robot.constants;
 
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
@@ -9,7 +10,7 @@ import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.controls.VoltageOut;
 
-public class indexerSubsystem implements Mechanism{ // Replace `Subsystem` with `Mechanism` if using v3
+public class indexerSubsystem implements Mechanism{
     public TalonFX idxMotor;
     private VoltageOut voltageCntrl;
     private TalonFXConfiguration idxMotorConf;
@@ -18,8 +19,7 @@ public class indexerSubsystem implements Mechanism{ // Replace `Subsystem` with 
         // Indexer motor and config
         idxMotor = new TalonFX(constants.idxID, constants.idxCANBus);
         idxMotorConf = new TalonFXConfiguration();
-        
-        // 
+
         idxMotorConf.MotorOutput.NeutralMode = NeutralModeValue.Brake;
         idxMotorConf.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
 
@@ -37,9 +37,9 @@ public class indexerSubsystem implements Mechanism{ // Replace `Subsystem` with 
         idxMotor.setControl(voltageCntrl.withOutput(volt));
     }
 
-    public void runIndexer() {
-        setVoltage(3.1415927); // TODO: Replace voltage with real value
-    }
+    // public void runIndexer() {
+    //     setVoltage(3.1415927); // Replace voltage with real value
+    // }
 
     public Command BeginIndexer(double speed) {
         return run(coroutine -> {
